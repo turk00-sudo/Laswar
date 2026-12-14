@@ -35,7 +35,10 @@
 <section id="players" class="section"><div class="card"><h3>Oyuncu kaydı</h3><form id="playerForm" class="formgrid"><input class="field" name="name" placeholder="Oyuncu adı" required><input class="field" name="alliance" placeholder="İttifak"><input class="field" name="coords" placeholder="Koordinat"><input class="field" name="hq" placeholder="HQ seviyesi"><textarea class="field wide" name="notes" placeholder="Notlar"></textarea><button class="wide">Oyuncuyu kaydet</button></form></div><div id="playerList" class="records"></div></section>
 <section id="map" class="section"><div class="card"><h3>Sunucu kapsama alanı</h3><p class="muted">2290–2308 arasındaki sunucular. Aşağıdaki koordinatlar kullanıcıların girdiği notlardan listelenir; oyun haritası değildir.</p><div id="serverGrid" class="mapgrid"></div></div><div id="coordList" class="records"></div></section>
 <section id="data" class="section"><div class="grid"><div class="card"><h3>Arama</h3><input id="search" class="field" placeholder="Kayıtlarda ara..."><p class="small">Arama seçili sunucudaki tüm kayıtlarda yapılır.</p></div><div class="card"><h3>Yedek dışa aktar</h3><p class="small">Seçili sunucunun kayıtlarını JSON olarak indir.</p><button id="exportBtn">JSON indir</button></div><div class="card"><h3>Yedek içe aktar</h3><p class="small">Daha önce dışa aktardığın JSON dosyasını yükle.</p><input id="importFile" class="field" type="file" accept="application/json"></div></div><div class="card" style="margin-top:13px"><h3>Veri notu</h3><p class="muted">Kayıtlar Supabase ortak veritabanında saklanır ve giriş yapan kullanıcılar tarafından görüntülenir. Yalnızca kendi eklediğin kayıtları silebilirsin. Hesap erişimi yönetici davetiyle verilir.</p><button class="danger" id="clearBtn">Seçili sunucunun tüm kayıtlarını sil</button></div></section>
-<section id="admin" class="section"><div class="card"><h3>Yönetici paneli</h3><p id="adminStatus" class="muted">Yönetici yetkisi kontrol ediliyor…</p><p class="small">Bu panel temel yönetim işlemlerini sunar. Kullanıcı davetleri, güvenli sunucu fonksiyonu kurulmadan gönderilmez.</p><div class="actions"><button id="adminReload" class="secondary">Verileri yenile</button><button id="adminDeleteServer" class="danger">Seçili sunucudaki tüm kayıtları sil</button></div></div></section>
+<section id="admin" class="section">
+<div class="card"><h3>Yönetici paneli</h3><p id="adminStatus" class="muted">Yönetici yetkisi kontrol ediliyor…</p><p class="small">Kullanıcı hesapları Supabase üzerinden davet edilir. Bu panel üyelerin rollerini yönetir; hesap silmez.</p><div class="actions"><button id="adminReload" class="secondary">Verileri yenile</button><button id="adminDeleteServer" class="danger">Seçili sunucudaki tüm kayıtları sil</button></div></div>
+<div class="card" style="margin-top:13px"><h3>Üye yönetimi</h3><p class="small">Kayıtlı üyeler ve yetkileri. Kendini yanlışlıkla üyeliğe düşürmemen için kendi rolün değiştirilemez.</p><div id="memberStatus" class="muted small">Üyeler yükleniyor…</div><div id="memberList" class="records"></div></div>
+</section>
 </main><footer>LAST WAR HIDEOUT • Community-maintained notes • Use permitted sources only</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -63,6 +66,32 @@ async function showApp(s){
  $('adminTab').style.display=isAdmin?'inline-block':'none';
  $('adminStatus').textContent=isAdmin?'Yönetici: '+(s.user.email||s.user.id)+' • Yetki doğrulandı.':'Bu hesap yönetici olarak tanımlı değil. Supabase rol kaydını kontrol et.';$('authPanel').style.display='none';$('appMain').style.display='block';$('signOut').style.display='inline-block';
  await loadShared();
+ if(isAdmin) await loadMembers();
+}
+
+async function loadMembers(){
+ if(!isAdmin)return;
+ const box=$('memberList');$('memberStatus').textContent='Üyeler yükleniyor…';
+ const {data:profiles,error}=await sb.from('member_profiles').select('user_id,email,created_at').order('created_at',{ascending:true});
+ if(error){$('memberStatus').textContent='Üyeler alınamadı: '+error.message;box.innerHTML='';return}
+ const {data:roles,error:roleError}=await sb.from('user_roles').select('user_id,role');
+ if(roleError){$('memberStatus').textContent='Roller alınamadı: '+roleError.message;box.innerHTML='';return}
+ const roleMap=Object.fromEntries((roles||[]).map(x=>[x.user_id,x.role]));
+ const rows=profiles||[];$('memberStatus').textContent='Toplam üye: '+rows.length;
+ box.innerHTML=rows.length?rows.map(p=>{
+  const role=roleMap[p.user_id]||'member',self=p.user_id===session.user.id;
+  const label=role==='admin'?'YÖNETİCİ':'ÜYE';
+  const action= self ? '<span class="small">Senin hesabın</span>' : '<button class="secondary" data-member-id="'+esc(p.user_id)+'" data-next-role="'+(role==='admin'?'member':'admin')+'">'+(role==='admin'?'Üyeliğe al':'Yönetici yap')+'</button>';
+  return '<article class="card"><div><b>'+esc(p.email||'E-posta yok')+'</b><div class="small">'+esc(p.user_id)+'</div><span class="tag">'+label+'</span></div><div class="actions" style="margin-top:10px">'+action+'</div></article>';
+ }).join(''):'<div class="empty">Henüz üye bulunamadı.</div>';
+ box.querySelectorAll('[data-member-id]').forEach(btn=>btn.onclick=async()=>{
+  const userId=btn.dataset.memberId,nextRole=btn.dataset.nextRole;
+  if(!confirm((nextRole==='admin'?'Bu üyeye yönetici yetkisi verilsin mi?':'Bu yöneticinin yetkisi üyeliğe düşürülsün mü?')))return;
+  btn.disabled=true;
+  const {error}=await sb.from('user_roles').upsert({user_id:userId,role:nextRole},{onConflict:'user_id'});
+  if(error){alert('Rol değiştirilemedi: '+error.message);btn.disabled=false;return}
+  await loadMembers();
+ });
 }
 async function boot(){
  const {data:{session:s}}=await sb.auth.getSession();
@@ -81,7 +110,7 @@ $('search').oninput=render;
 $('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify({server:current,data:bucket()},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='last-war-hideout-'+current+'.json';a.click();URL.revokeObjectURL(a.href)};
 $('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text()),incoming=d.data||d;for(const [type,recordType] of [['missions','mission'],['trucks','truck'],['players','player']])for(const item of (incoming[type]||[])){const data={...item};delete data.id;delete data.owner_id;delete data.created;const {error}=await sb.from('records').insert({server:current,record_type:recordType,data,owner_id:session.user.id});if(error)throw error}await loadShared();alert('Yedek ortak veritabanına aktarıldı.')}catch(err){alert('İçe aktarma hatası: '+(err.message||'Dosya biçimi geçersiz.'))}e.target.value=''};
 $('clearBtn').onclick=async()=>{if(!confirm(current+' sunucusunda sana ait tüm kayıtlar silinsin mi?'))return;const {error}=await sb.from('records').delete().eq('server',current).eq('owner_id',session.user.id);if(error){alert('Silinemedi: '+error.message);return}await loadShared()};
-$('adminReload').onclick=async()=>{if(!isAdmin)return;await loadShared();$('adminStatus').textContent='Veriler yenilendi. Yönetici: '+(session.user.email||session.user.id)};
+$('adminReload').onclick=async()=>{if(!isAdmin)return;await loadShared();await loadMembers();$('adminStatus').textContent='Veriler yenilendi. Yönetici: '+(session.user.email||session.user.id)};
 $('adminDeleteServer').onclick=async()=>{if(!isAdmin)return;if(!confirm(current+' sunucusundaki TÜM kayıtları silmek istediğine emin misin?'))return;const {error}=await sb.from('records').delete().eq('server',current);if(error){alert('Silinemedi: '+error.message);return}await loadShared()};
 boot();
 </script></body></html>
