@@ -1,140 +1,210 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#111318"><title>LAST WAR HIDEOUT</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0e13">
+<title>LAST WAR HIDEOUT</title>
 <style>
-:root{--bg:#0b0d11;--panel:#151922;--panel2:#1c222d;--line:#303846;--text:#edf1f7;--muted:#9ba6b7;--red:#e34b3f;--gold:#e3ae54;--green:#61c995}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#29202a 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.5 system-ui,Segoe UI,Arial}header{padding:22px max(18px,calc((100% - 1180px)/2));border-bottom:1px solid var(--line);background:#0c0f14eF;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{font-weight:900;letter-spacing:2px;font-size:20px}.brand b{color:var(--red)}.sub{color:var(--muted);font-size:12px;letter-spacing:1.4px}.wrap{max-width:1180px;margin:auto;padding:22px 18px 60px}.notice{border:1px solid #73562e;background:#2a2115;color:#f2d8a8;padding:12px 14px;border-radius:10px;margin-bottom:18px}.hero{padding:25px 0 20px}.hero h1{font-size:clamp(27px,5vw,44px);line-height:1.08;margin:0 0 10px}.hero h1 span{color:var(--red)}.muted{color:var(--muted)}.toolbar,.tabs,.actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.toolbar{margin:16px 0}.tabs{border-bottom:1px solid var(--line);margin:20px 0}.tab{border:0;background:none;color:var(--muted);padding:12px 15px;cursor:pointer;border-bottom:2px solid transparent;font-weight:700}.tab.active{color:white;border-color:var(--red)}button,.btn{background:var(--red);color:white;border:0;border-radius:8px;padding:10px 14px;font-weight:750;cursor:pointer}.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.danger{background:#6e2927}.field{background:#0f131a;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:10px 12px;min-width:0;width:100%}select.field{cursor:pointer}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{background:linear-gradient(145deg,var(--panel),#11151c);border:1px solid var(--line);border-radius:12px;padding:16px}.card h3{margin:0 0 10px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat strong{display:block;font-size:26px}.stat small,.small{color:var(--muted)}.section{display:none}.section.active{display:block}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.formgrid .wide{grid-column:1/-1}.records{display:grid;gap:10px;margin-top:14px}.record{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.record h3{margin:0 0 4px}.tag{display:inline-block;padding:3px 8px;border-radius:99px;background:#342326;color:#ffaaa1;font-size:11px;font-weight:800}.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:10px}.mapgrid{display:grid;grid-template-columns:repeat(19,minmax(30px,1fr));gap:5px}.mapcell{background:#202734;border:1px solid var(--line);border-radius:6px;padding:8px 2px;text-align:center;font-size:11px;color:var(--muted)}footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:var(--muted);font-size:12px}@media(max-width:760px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.formgrid{grid-template-columns:1fr}.mapgrid{grid-template-columns:repeat(5,1fr)}.record{flex-direction:column}.record .actions{width:100%}}
-
-#authPanel{max-width:460px;margin:36px auto;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
-#authPanel h2{margin-top:0}#authPanel form{display:grid;gap:10px}#authMessage{min-height:22px;color:var(--gold);font-size:13px}
-#signOut{display:none}
-</style></head>
+:root{color-scheme:dark;--bg:#0b0e13;--panel:#141a23;--panel2:#1b2430;--line:#303b4b;--text:#edf2f8;--muted:#9aa8ba;--red:#e34c43;--gold:#e7b65f;--green:#62d09a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#42252a 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Arial}button,input,select,textarea{font:inherit}button{border:0;border-radius:9px;padding:11px 15px;background:var(--red);color:white;font-weight:800;cursor:pointer}button:disabled{opacity:.55;cursor:wait}.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.danger{background:#702d2b}.shell{max-width:1180px;margin:auto;padding:20px 16px 55px}header{position:sticky;top:0;z-index:5;background:#0b0e13ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.head{max-width:1180px;margin:auto;padding:15px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-weight:950;letter-spacing:2px;font-size:20px}.brand span,.accent{color:var(--red)}.kicker{font-size:11px;letter-spacing:1.5px;color:var(--muted)}.headright,.actions,.tabs{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.field{width:100%;min-width:0;background:#0d1219;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:11px 12px}.field:focus{outline:2px solid #e34c4366;border-color:var(--red)}.server{width:auto}.notice{padding:12px 14px;border:1px solid #76582d;background:#2b2115;color:#f4d9a7;border-radius:10px;margin:16px 0}.hero{padding:24px 0 20px}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.06;margin:7px 0}.muted,.small{color:var(--muted)}.small{font-size:12px}.stats,.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{background:linear-gradient(145deg,var(--panel),#11161e);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}.card h3{margin:0 0 10px}.stat strong{font-size:27px;display:block}.tabs{border-bottom:1px solid var(--line);margin:22px 0 16px;gap:2px}.tab{background:transparent;color:var(--muted);border-radius:8px 8px 0 0;border-bottom:2px solid transparent;padding:12px 13px}.tab.active{color:white;border-color:var(--red)}.section{display:none}.section.active{display:block}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.wide{grid-column:1/-1}textarea.field{min-height:76px;resize:vertical}.records{display:grid;gap:10px;margin-top:13px}.record{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}.record h3{margin:7px 0 3px;overflow-wrap:anywhere}.tag{display:inline-block;border-radius:20px;background:#3a2528;color:#ffb0a8;padding:3px 9px;font-size:10px;font-weight:900;letter-spacing:.5px}.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:10px}.mapgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.mapcell{padding:11px 5px;text-align:center;background:var(--panel2);border:1px solid var(--line);border-radius:7px;color:var(--muted);font-size:12px}#authPanel{max-width:460px;margin:45px auto;padding:22px}#authPanel form{display:grid;gap:10px}#authMessage,#inviteStatus{min-height:22px;color:var(--gold);overflow-wrap:anywhere}.hidden{display:none!important}footer{text-align:center;color:var(--muted);font-size:12px;padding:22px;border-top:1px solid var(--line)}@media(max-width:700px){.stats,.grid{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}.record{flex-direction:column}.record .actions{width:100%}.headright{width:100%}.server{flex:1}}
+</style>
+</head>
 <body>
-<header><div class="top"><div><div class="brand">LAST WAR <b>HIDEOUT</b></div><div class="sub">INTELLIGENCE • COORDINATION • COMMUNITY</div></div><div class="toolbar" style="margin:0"><button id="signOut" class="secondary" type="button">Çıkış</button><label class="small" for="server">SERVER</label><select id="server" class="field" style="width:auto"></select></div></div></header>
-<section id="authPanel">
-<div class="card" style="max-width:460px;margin:36px auto">
-<h2>Operasyon ağına giriş</h2>
-<p class="muted">Bu ağ yalnızca davet edilmiş kullanıcılar içindir. Erişim hesabı yönetici tarafından tanımlanır.</p>
-<form id="authForm">
-<input class="field" id="authEmail" type="email" placeholder="E-posta adresi" autocomplete="email" required>
-<input class="field" id="authPassword" type="password" placeholder="Şifre (en az 6 karakter)" autocomplete="new-password" required>
-<div class="actions"><button type="submit" id="loginBtn">Giriş yap</button></div>
-</form>
-<div id="authMessage"></div>
-<p class="small">Henüz hesabın yoksa sistem yöneticisinden davet istemelisin.</p>
-</div></section>
-<main class="wrap" id="appMain" style="display:none">
-<div class="notice"><b>MANUEL VERİ:</b> Bu sürüm oyun sunucularından canlı veri çekmez. Giriş yapan kullanıcıların kayıtları ortak Supabase veritabanında paylaşılır. Yalnızca izinli kaynaklardan bilgi girin.</div>
-<section class="hero"><div class="sub">PRIVATE OPERATIONS NETWORK</div><h1>Bilgiyi topla. <span>Haritayı kontrol et.</span></h1><p class="muted">Görevleri, kamyon kayıtlarını ve oyuncu notlarını tek bir taktik panelde düzenle.</p></section>
-<div class="stats"><div class="card stat"><small>GÖREV KAYDI</small><strong id="missionCount">0</strong></div><div class="card stat"><small>KAMYON KAYDI</small><strong id="truckCount">0</strong></div><div class="card stat"><small>OYUNCU KAYDI</small><strong id="playerCount">0</strong></div></div>
-<nav class="tabs"><button class="tab active" data-tab="missions">GÖREVLER</button><button class="tab" data-tab="trucks">KAMYONLAR</button><button class="tab" data-tab="players">OYUNCULAR</button><button class="tab" data-tab="map">HARİTA / KOORDİNATLAR</button><button class="tab" data-tab="data">VERİ YÖNETİMİ</button><button class="tab" id="adminTab" data-tab="admin" style="display:none">YÖNETİCİ</button></nav>
-<section id="missions" class="section active"><div class="card"><h3>Yeni görev kaydı</h3><form id="missionForm" class="formgrid"><input class="field" name="title" placeholder="Görev adı" required><input class="field" name="location" placeholder="Bölge / koordinat"><select class="field" name="status"><option>Yeni</option><option>Takipte</option><option>Tamamlandı</option></select><input class="field" name="time" placeholder="Zaman / not"><textarea class="field wide" name="notes" placeholder="Açıklama / kaynak notu"></textarea><button class="wide">Görevi kaydet</button></form></div><div id="missionList" class="records"></div></section>
+<header><div class="head"><div><div class="brand">LAST WAR <span>HIDEOUT</span></div><div class="kicker">INTELLIGENCE • COORDINATION • COMMUNITY</div></div><div class="headright"><label class="small" for="server">SERVER</label><select id="server" class="field server" aria-label="Sunucu seç"></select><button id="signOut" class="secondary hidden" type="button">Çıkış</button></div></div></header>
+<section id="authPanel" class="card"><div class="kicker">PRIVATE OPERATIONS NETWORK</div><h2>Operasyon ağına giriş</h2><p class="muted">Bu alan yalnızca davet edilmiş üyeler içindir. Erişim için yöneticiden davet almalısın.</p><form id="authForm"><input id="authEmail" class="field" type="email" placeholder="E-posta adresi" autocomplete="username" required><input id="authPassword" class="field" type="password" placeholder="Şifre" autocomplete="current-password" required><button id="loginBtn" type="submit">Giriş yap</button></form><p id="authMessage" aria-live="polite"></p></section>
+<main id="appMain" class="shell hidden">
+<div class="notice"><b>MANUEL VERİ:</b> Bu sürüm oyun sunucularından otomatik veri çekmez. Üyelerin girdiği kayıtlar ortak Supabase veritabanında paylaşılır. Yalnızca izinli kaynaklardan bilgi girin.</div>
+<section class="hero"><div class="kicker">PRIVATE OPERATIONS NETWORK • SERVERS 2290–2308</div><h1>Bilgiyi topla.<br><span class="accent">Haritayı kontrol et.</span></h1><p class="muted">Görevleri, kamyonları, oyuncuları ve koordinat notlarını tek merkezden yönet.</p></section>
+<div class="stats"><div class="card stat"><span class="small">GÖREV KAYDI</span><strong id="missionCount">0</strong></div><div class="card stat"><span class="small">KAMYON KAYDI</span><strong id="truckCount">0</strong></div><div class="card stat"><span class="small">OYUNCU KAYDI</span><strong id="playerCount">0</strong></div></div>
+<nav class="tabs" aria-label="Ana menü"><button class="tab active" data-tab="missions">GÖREVLER</button><button class="tab" data-tab="trucks">KAMYONLAR</button><button class="tab" data-tab="players">OYUNCULAR</button><button class="tab" data-tab="map">HARİTA</button><button class="tab" data-tab="data">VERİ</button><button class="tab hidden" id="adminTab" data-tab="admin">YÖNETİCİ</button></nav>
+<section id="missions" class="section active"><div class="card"><h3>Yeni görev kaydı</h3><form id="missionForm" class="formgrid"><input class="field" name="title" placeholder="Görev adı" required><input class="field" name="location" placeholder="Bölge / koordinat"><select class="field" name="status"><option>Yeni</option><option>Takipte</option><option>Tamamlandı</option></select><input class="field" name="time" placeholder="Zaman / tarih"><textarea class="field wide" name="notes" placeholder="Açıklama / kaynak notu"></textarea><button class="wide">Görevi kaydet</button></form></div><div id="missionList" class="records"></div></section>
 <section id="trucks" class="section"><div class="card"><h3>Yeni kamyon kaydı</h3><form id="truckForm" class="formgrid"><input class="field" name="owner" placeholder="Sahip / oyuncu" required><input class="field" name="quality" placeholder="Kalite / seviye"><input class="field" name="coords" placeholder="Koordinat (X,Y)"><input class="field" name="loot" placeholder="Ganimet / içerik"><input class="field" name="time" placeholder="Görülme zamanı"><textarea class="field wide" name="notes" placeholder="Notlar / doğrulama bilgisi"></textarea><button class="wide">Kamyonu kaydet</button></form></div><div id="truckList" class="records"></div></section>
 <section id="players" class="section"><div class="card"><h3>Oyuncu kaydı</h3><form id="playerForm" class="formgrid"><input class="field" name="name" placeholder="Oyuncu adı" required><input class="field" name="alliance" placeholder="İttifak"><input class="field" name="coords" placeholder="Koordinat"><input class="field" name="hq" placeholder="HQ seviyesi"><textarea class="field wide" name="notes" placeholder="Notlar"></textarea><button class="wide">Oyuncuyu kaydet</button></form></div><div id="playerList" class="records"></div></section>
-<section id="map" class="section"><div class="card"><h3>Sunucu kapsama alanı</h3><p class="muted">2290–2308 arasındaki sunucular. Aşağıdaki koordinatlar kullanıcıların girdiği notlardan listelenir; oyun haritası değildir.</p><div id="serverGrid" class="mapgrid"></div></div><div id="coordList" class="records"></div></section>
-<section id="data" class="section"><div class="grid"><div class="card"><h3>Arama</h3><input id="search" class="field" placeholder="Kayıtlarda ara..."><p class="small">Arama seçili sunucudaki tüm kayıtlarda yapılır.</p></div><div class="card"><h3>Yedek dışa aktar</h3><p class="small">Seçili sunucunun kayıtlarını JSON olarak indir.</p><button id="exportBtn">JSON indir</button></div><div class="card"><h3>Yedek içe aktar</h3><p class="small">Daha önce dışa aktardığın JSON dosyasını yükle.</p><input id="importFile" class="field" type="file" accept="application/json"></div></div><div class="card" style="margin-top:13px"><h3>Veri notu</h3><p class="muted">Kayıtlar Supabase ortak veritabanında saklanır ve giriş yapan kullanıcılar tarafından görüntülenir. Yalnızca kendi eklediğin kayıtları silebilirsin. Hesap erişimi yönetici davetiyle verilir.</p><button class="danger" id="clearBtn">Seçili sunucunun tüm kayıtlarını sil</button></div></section>
-<section id="admin" class="section">
-<div class="card"><h3>Yönetici paneli</h3><p id="adminStatus" class="muted">Yönetici yetkisi kontrol ediliyor…</p><p class="small">Kullanıcı hesapları Supabase üzerinden davet edilir. Bu panel üyelerin rollerini yönetir; hesap silmez.</p><div class="actions"><button id="adminReload" class="secondary">Verileri yenile</button><button id="adminDeleteServer" class="danger">Seçili sunucudaki tüm kayıtları sil</button></div></div>
-<div class="card" style="margin-top:13px"><h3>Yeni üye davet et</h3><p class="small">Üyenin e-posta adresine giriş daveti gönderilir. Daveti yalnızca eklemek istediğin kişiye gönder.</p><form id="inviteForm" class="formgrid"><input class="field" type="email" id="inviteEmail" placeholder="Yeni üyenin e-posta adresi" autocomplete="email" required><button type="submit" id="inviteSubmit">Davet gönder</button></form><p id="inviteStatus" class="small" aria-live="polite"></p></div>
-<div class="card" style="margin-top:13px"><h3>Üye yönetimi</h3><p class="small">Kayıtlı üyeler ve yetkileri. Kendini yanlışlıkla üyeliğe düşürmemen için kendi rolün değiştirilemez.</p><div id="memberStatus" class="muted small">Üyeler yükleniyor…</div><div id="memberList" class="records"></div></div>
-</section>
-</main><footer>LAST WAR HIDEOUT • Community-maintained notes • Use permitted sources only</footer>
+<section id="map" class="section"><div class="card"><h3>Sunucu ağı</h3><p class="muted">2290–2308 arası sunucular. Koordinat kayıtları aşağıda listelenir; bu görünüm oyun içi harita değildir.</p><div id="serverGrid" class="mapgrid"></div></div><div id="coordList" class="records"></div></section>
+<section id="data" class="section"><div class="grid"><div class="card"><h3>Kayıtlarda ara</h3><input id="search" class="field" placeholder="Görev, oyuncu, koordinat..."><p class="small">Arama seçili sunucudaki kayıtları filtreler.</p></div><div class="card"><h3>Yedek indir</h3><p class="small">Seçili sunucunun kayıtlarını JSON olarak indir.</p><button id="exportBtn">JSON indir</button></div><div class="card"><h3>Yedek yükle</h3><p class="small">Önceden indirdiğin JSON dosyasını ekle.</p><input id="importFile" class="field" type="file" accept="application/json"></div></div><div class="card" style="margin-top:12px"><h3>Veri güvenliği</h3><p class="muted">Kayıtlar ortak veritabanında tutulur. Üyeler kendi kayıtlarını, yöneticiler tüm kayıtları silebilir.</p><button id="clearBtn" class="danger">Kendi kayıtlarımı sil</button></div></section>
+<section id="admin" class="section"><div class="card"><h3>Yönetici paneli</h3><p id="adminStatus" class="muted">Yetki kontrol ediliyor…</p><div class="actions"><button id="adminReload" class="secondary">Yenile</button><button id="adminDeleteServer" class="danger">Sunucudaki tüm kayıtları sil</button></div></div>
+<div class="card" style="margin-top:12px"><h3>Yeni üye davet et</h3><p class="small">Davet, girilen e-posta adresine gönderilir.</p><form id="inviteForm" class="formgrid"><input id="inviteEmail" class="field" type="email" placeholder="Üyenin e-posta adresi" required><button id="inviteSubmit" type="submit">Davet gönder</button></form><p id="inviteStatus" aria-live="polite"></p></div>
+<div class="card" style="margin-top:12px"><h3>Üye ve yetki yönetimi</h3><p id="memberStatus" class="small">Üyeler yükleniyor…</p><div id="memberList" class="records"></div></div></section>
+</main><footer>LAST WAR HIDEOUT • Community-maintained information • Use permitted sources only</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+(function(){
+'use strict';
 const SUPABASE_URL='https://gtefftrvdpglsrtdcaxl.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY='sb_publishable_qmFfvFhHZRfi_7vjIZYXmQ_cBA__c5H';
-const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-const servers=Array.from({length:19},(_,i)=>2290+i),$=id=>document.getElementById(id);let current=2290,db={},session=null,isAdmin=false;
-function bucket(){if(!db[current])db[current]={missions:[],trucks:[],players:[]};return db[current]}
-function msg(t){$('authMessage').textContent=t||''}
-$('server').innerHTML=servers.map(s=>'<option value="'+s+'">'+s+'</option>').join('');
-$('server').onchange=e=>{current=+e.target.value;render()};
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab,.section').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active');render()});
+const SUPABASE_KEY='sb_publishable_qmFfvFhHZRfi_7vjIZYXmQ_cBA__c5H';
+const INVITE_FUNCTION='smart-endpoint';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id),servers=Array.from({length:19},(_,i)=>2290+i);
+let session=null,isAdmin=false,current=2290,db={};
+const blank=()=>({missions:[],trucks:[],players:[]});
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-async function loadShared(){
+function say(id,message){$(id).textContent=message||''}
+function bucket(){return db[current]||(db[current]=blank())}
+function setBusy(button,busy,label){button.disabled=busy;if(label)button.textContent=busy?'İşleniyor…':label}
+$('server').innerHTML=servers.map(s=>'<option value="'+s+'">'+s+'</option>').join('');
+$('server').addEventListener('change',e=>{current=Number(e.target.value);render()});
+document.querySelectorAll('[data-tab]').forEach(button=>button.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===button));
+ document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===button.dataset.tab));
+}));
+async function loadRecords(){
  const {data,error}=await sb.from('records').select('id,server,record_type,data,owner_id,created_at').order('created_at',{ascending:false});
  if(error){alert('Kayıtlar alınamadı: '+error.message);return}
- db={}; for(const s of servers)db[s]={missions:[],trucks:[],players:[]};
- for(const row of (data||[])){const type=row.record_type==='mission'?'missions':row.record_type==='truck'?'trucks':'players';(db[row.server]||(db[row.server]={missions:[],trucks:[],players:[]}))[type].push({...row.data,id:row.id,created:row.created_at,owner_id:row.owner_id})}
+ db={};servers.forEach(s=>db[s]=blank());
+ (data||[]).forEach(row=>{
+  const key=row.record_type==='mission'?'missions':row.record_type==='truck'?'trucks':row.record_type==='player'?'players':null;
+  if(!key)return;
+  (db[row.server]||(db[row.server]=blank()))[key].push({...row.data,id:row.id,created:row.created_at,owner_id:row.owner_id});
+ });
  render();
 }
-async function showApp(s){
- session=s;isAdmin=false;
- const roleResult=await sb.from('user_roles').select('role').eq('user_id',s.user.id).maybeSingle();
- isAdmin=!roleResult.error&&roleResult.data?.role==='admin';
- $('adminTab').style.display=isAdmin?'inline-block':'none';
- $('adminStatus').textContent=isAdmin?'Yönetici: '+(s.user.email||s.user.id)+' • Yetki doğrulandı.':'Bu hesap yönetici olarak tanımlı değil. Supabase rol kaydını kontrol et.';$('authPanel').style.display='none';$('appMain').style.display='block';$('signOut').style.display='inline-block';
- await loadShared();
- if(isAdmin) await loadMembers();
-}
-
 async function loadMembers(){
  if(!isAdmin)return;
- const box=$('memberList');$('memberStatus').textContent='Üyeler yükleniyor…';
- const {data:profiles,error}=await sb.from('member_profiles').select('user_id,email,created_at').order('created_at',{ascending:true});
- if(error){$('memberStatus').textContent='Üyeler alınamadı: '+error.message;box.innerHTML='';return}
- const {data:roles,error:roleError}=await sb.from('user_roles').select('user_id,role');
- if(roleError){$('memberStatus').textContent='Roller alınamadı: '+roleError.message;box.innerHTML='';return}
- const roleMap=Object.fromEntries((roles||[]).map(x=>[x.user_id,x.role]));
- const rows=profiles||[];$('memberStatus').textContent='Toplam üye: '+rows.length;
- box.innerHTML=rows.length?rows.map(p=>{
-  const role=roleMap[p.user_id]||'member',self=p.user_id===session.user.id;
-  const label=role==='admin'?'YÖNETİCİ':'ÜYE';
-  const action= self ? '<span class="small">Senin hesabın</span>' : '<button class="secondary" data-member-id="'+esc(p.user_id)+'" data-next-role="'+(role==='admin'?'member':'admin')+'">'+(role==='admin'?'Üyeliğe al':'Yönetici yap')+'</button>';
-  return '<article class="card"><div><b>'+esc(p.email||'E-posta yok')+'</b><div class="small">'+esc(p.user_id)+'</div><span class="tag">'+label+'</span></div><div class="actions" style="margin-top:10px">'+action+'</div></article>';
- }).join(''):'<div class="empty">Henüz üye bulunamadı.</div>';
- box.querySelectorAll('[data-member-id]').forEach(btn=>btn.onclick=async()=>{
-  const userId=btn.dataset.memberId,nextRole=btn.dataset.nextRole;
-  if(!confirm((nextRole==='admin'?'Bu üyeye yönetici yetkisi verilsin mi?':'Bu yöneticinin yetkisi üyeliğe düşürülsün mü?')))return;
-  btn.disabled=true;
-  const {error}=await sb.from('user_roles').upsert({user_id:userId,role:nextRole},{onConflict:'user_id'});
-  if(error){alert('Rol değiştirilemedi: '+error.message);btn.disabled=false;return}
+ say('memberStatus','Üye listesi yükleniyor…');
+ const [p,r]=await Promise.all([
+  sb.from('member_profiles').select('user_id,email,created_at').order('created_at',{ascending:true}),
+  sb.from('user_roles').select('user_id,role')
+ ]);
+ if(p.error){say('memberStatus','Üyeler alınamadı: '+p.error.message);return}
+ if(r.error){say('memberStatus','Roller alınamadı: '+r.error.message);return}
+ const roles=Object.fromEntries((r.data||[]).map(x=>[x.user_id,x.role]));
+ const rows=p.data||[];say('memberStatus','Toplam üye: '+rows.length);
+ $('memberList').innerHTML=rows.length?rows.map(user=>{
+  const role=roles[user.user_id]||'member',self=user.user_id===session.user.id;
+  return '<article class="card"><b>'+esc(user.email||'E-posta belirtilmemiş')+'</b><div class="small">'+esc(user.user_id)+'</div><span class="tag">'+(role==='admin'?'YÖNETİCİ':'ÜYE')+'</span><div class="actions" style="margin-top:10px">'+(self?'<span class="small">Kendi hesabın</span>':'<button class="secondary" data-user="'+esc(user.user_id)+'" data-role="'+(role==='admin'?'member':'admin')+'">'+(role==='admin'?'Üyeliğe al':'Yönetici yap')+'</button>')+'</div></article>';
+ }).join(''):'<div class="empty">Henüz üye kaydı yok.</div>';
+ $('memberList').querySelectorAll('[data-user]').forEach(button=>button.addEventListener('click',async()=>{
+  const role=button.dataset.role;
+  if(!confirm(role==='admin'?'Bu üyeye yönetici yetkisi verilsin mi?':'Bu yöneticinin yetkisi üyeliğe düşürülsün mü?'))return;
+  setBusy(button,true);
+  const {error}=await sb.from('user_roles').upsert({user_id:button.dataset.user,role},{onConflict:'user_id'});
+  if(error){alert('Yetki değiştirilemedi: '+error.message);button.disabled=false;return}
   await loadMembers();
+ }));
+}
+async function showApp(s){
+ session=s;
+ const {data,error}=await sb.from('user_roles').select('role').eq('user_id',s.user.id).maybeSingle();
+ isAdmin=!error&&data?.role==='admin';
+ $('adminTab').classList.toggle('hidden',!isAdmin);
+ $('adminStatus').textContent=isAdmin?'Yönetici yetkisi doğrulandı: '+(s.user.email||''):'Bu hesap yönetici yetkisine sahip değil.';
+ $('authPanel').classList.add('hidden');$('appMain').classList.remove('hidden');$('signOut').classList.remove('hidden');
+ await loadRecords();if(isAdmin)await loadMembers();
+}
+$('authForm').addEventListener('submit',async e=>{
+ e.preventDefault();const button=$('loginBtn');setBusy(button,true);
+ say('authMessage','Giriş yapılıyor…');
+ const {data,error}=await sb.auth.signInWithPassword({email:$('authEmail').value.trim(),password:$('authPassword').value});
+ setBusy(button,false,'Giriş yap');
+ if(error){say('authMessage','Giriş başarısız: '+error.message);return}
+ say('authMessage','');await showApp(data.session);
+});
+$('signOut').addEventListener('click',async()=>{await sb.auth.signOut();session=null;isAdmin=false;$('appMain').classList.add('hidden');$('authPanel').classList.remove('hidden');$('signOut').classList.add('hidden')});
+sb.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){session=null;isAdmin=false;$('appMain').classList.add('hidden');$('authPanel').classList.remove('hidden');$('signOut').classList.add('hidden')}});
+async function addRecord(formId,type){
+ $(formId).addEventListener('submit',async e=>{
+  e.preventDefault();if(!session)return;
+  const form=e.currentTarget,button=form.querySelector('button[type="submit"],button:not([type])');
+  const data=Object.fromEntries(new FormData(form));
+  const recordType={missions:'mission',trucks:'truck',players:'player'}[type];
+  if(button)setBusy(button,true);
+  const {data:row,error}=await sb.from('records').insert({server:current,record_type:recordType,data,owner_id:session.user.id}).select('id,created_at,owner_id').single();
+  if(button)setBusy(button,false,'Kaydet');
+  if(error){alert('Kayıt eklenemedi: '+error.message);return}
+  bucket()[type].unshift({...data,id:row.id,created:row.created_at,owner_id:row.owner_id});form.reset();render();
  });
 }
-$('inviteForm').onsubmit=async e=>{
+addRecord('missionForm','missions');addRecord('truckForm','trucks');addRecord('playerForm','players');
+async function removeRecord(type,id){
+ if(!confirm('Bu kayıt silinsin mi?'))return;
+ const {error}=await sb.from('records').delete().eq('id',id);
+ if(error){alert('Kayıt silinemedi: '+error.message);return}
+ bucket()[type]=bucket()[type].filter(x=>x.id!==id);render();
+}
+function recordCard(type,item){
+ const title=item.title||item.owner||item.name||'Kayıt';
+ const details=Object.entries(item).filter(([k,v])=>!['id','created','title','owner','name','owner_id'].includes(k)&&v).map(([k,v])=>esc(k)+': '+esc(v)).join(' • ');
+ const canDelete=isAdmin||item.owner_id===session?.user?.id;
+ return '<article class="card record"><div><span class="tag">'+({missions:'GÖREV',trucks:'KAMYON',players:'OYUNCU'}[type])+'</span><h3>'+esc(title)+'</h3><div class="small">'+details+'</div><div class="small">'+esc(item.created||'')+'</div></div>'+(canDelete?'<div class="actions"><button class="secondary" data-delete-type="'+type+'" data-delete-id="'+esc(item.id)+'">Sil</button></div>':'')+'</article>';
+}
+function list(type,target){
+ const query=($('search')?.value||'').toLocaleLowerCase('tr-TR');
+ const rows=bucket()[type].filter(item=>JSON.stringify(item).toLocaleLowerCase('tr-TR').includes(query));
+ $(target).innerHTML=rows.length?rows.map(x=>recordCard(type,x)).join(''):'<div class="empty">Bu sunucuda henüz kayıt yok.</div>';
+}
+function render(){
+ const b=bucket();
+ $('missionCount').textContent=b.missions.length;$('truckCount').textContent=b.trucks.length;$('playerCount').textContent=b.players.length;
+ list('missions','missionList');list('trucks','truckList');list('players','playerList');
+ $('serverGrid').innerHTML=servers.map(s=>'<div class="mapcell">SERVER '+s+'</div>').join('');
+ const coords=[...b.trucks.map(x=>({type:'Kamyon',name:x.owner,coords:x.coords})),...b.players.map(x=>({type:'Oyuncu',name:x.name,coords:x.coords}))].filter(x=>x.coords);
+ $('coordList').innerHTML=coords.length?coords.map(x=>'<div class="card"><b>'+esc(x.type)+': '+esc(x.name)+'</b><div class="small">'+esc(x.coords)+'</div></div>').join(''):'<div class="empty">Koordinat kaydı bulunmuyor.</div>';
+}
+document.addEventListener('click',e=>{
+ const button=e.target.closest('[data-delete-id]');if(button)removeRecord(button.dataset.deleteType,button.dataset.deleteId);
+});
+$('search').addEventListener('input',render);
+$('inviteForm').addEventListener('submit',async e=>{
  e.preventDefault();
- if(!session||!isAdmin){$('inviteStatus').textContent='Bu işlem için yönetici girişi gerekli.';return}
- const email=$('inviteEmail').value.trim();
- const button=$('inviteSubmit');button.disabled=true;
- $('inviteStatus').textContent='Davet gönderiliyor…';
+ if(!session||!isAdmin){say('inviteStatus','Davet için yönetici yetkisi gerekli.');return}
+ const email=$('inviteEmail').value.trim(),button=$('inviteSubmit');
+ setBusy(button,true,'Davet gönder');
+ say('inviteStatus','Davet isteği gönderiliyor…');
  try{
-  const {data,error}=await sb.functions.invoke('smart-endpoint',{body:{email}});
+  const {data,error}=await sb.functions.invoke(INVITE_FUNCTION,{body:{email}});
   if(error){
-   let detail=error.message||'Bilinmeyen hata.';
-   try{const ctx=error.context;if(ctx&&typeof ctx.json==='function'){const body=await ctx.json();if(body?.error)detail=body.error}}catch(_){}
-   $('inviteStatus').textContent='Davet gönderilemedi: '+detail;
+   let detail=error.message||'İstek gönderilemedi.';
+   const context=error.context;
+   if(context&&typeof context.json==='function'){
+    try{const payload=await context.json();if(payload?.error)detail=payload.error;else if(payload?.message)detail=payload.message}catch(_){}
+   }
+   say('inviteStatus','Davet gönderilemedi: '+detail+' (Fonksiyon: '+INVITE_FUNCTION+')');
    return;
   }
-  if(data?.error){$('inviteStatus').textContent='Davet gönderilemedi: '+data.error;return}
-  if(!data?.success){$('inviteStatus').textContent='Beklenmeyen sunucu yanıtı alındı.';return}
-  $('inviteStatus').textContent='Davet gönderildi: '+(data.email||email);
-  $('inviteForm').reset();
-  await loadMembers();
- }catch(err){
-  $('inviteStatus').textContent='Davet gönderilemedi: '+(err?.message||'Bağlantı hatası.');
- }finally{button.disabled=false}
-};
+  if(data?.error){say('inviteStatus','Davet gönderilemedi: '+data.error);return}
+  if(data?.success){say('inviteStatus','Davet gönderildi: '+(data.email||email));$('inviteForm').reset();await loadMembers();return}
+  say('inviteStatus','Sunucudan beklenmeyen yanıt geldi: '+JSON.stringify(data));
+ }catch(error){say('inviteStatus','Bağlantı hatası: '+(error?.message||String(error))+' (Fonksiyon: '+INVITE_FUNCTION+')')}
+ finally{setBusy(button,false,'Davet gönder')}
+});
+$('exportBtn').addEventListener('click',()=>{
+ const blob=new Blob([JSON.stringify({server:current,data:bucket()},null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='last-war-hideout-'+current+'.json';a.click();URL.revokeObjectURL(url);
+});
+$('importFile').addEventListener('change',async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ try{
+  const parsed=JSON.parse(await file.text()),incoming=parsed.data||parsed;
+  for(const [type,recordType] of [['missions','mission'],['trucks','truck'],['players','player']]){
+   for(const item of incoming[type]||[]){
+    const data={...item};delete data.id;delete data.owner_id;delete data.created;
+    const {error}=await sb.from('records').insert({server:current,record_type:recordType,data,owner_id:session.user.id});
+    if(error)throw error;
+   }
+  }
+  await loadRecords();alert('Yedek veritabanına aktarıldı.');
+ }catch(error){alert('İçe aktarma başarısız: '+(error.message||String(error)))}
+ e.target.value='';
+});
+$('clearBtn').addEventListener('click',async()=>{
+ if(!confirm(current+' sunucusunda sana ait tüm kayıtlar silinsin mi?'))return;
+ const {error}=await sb.from('records').delete().eq('server',current).eq('owner_id',session.user.id);
+ if(error){alert('Silinemedi: '+error.message);return}await loadRecords();
+});
+$('adminReload').addEventListener('click',async()=>{if(!isAdmin)return;await loadRecords();await loadMembers()});
+$('adminDeleteServer').addEventListener('click',async()=>{
+ if(!isAdmin||!confirm(current+' sunucusundaki TÜM kayıtlar silinsin mi?'))return;
+ const {error}=await sb.from('records').delete().eq('server',current);
+ if(error){alert('Silinemedi: '+error.message);return}await loadRecords();
+});
 async function boot(){
- const {data:{session:s}}=await sb.auth.getSession();
- if(s) await showApp(s); else {$('authPanel').style.display='block';$('appMain').style.display='none'}
+ const {data,error}=await sb.auth.getSession();
+ if(error){say('authMessage','Oturum kontrol edilemedi: '+error.message);return}
+ if(data.session)await showApp(data.session);
 }
-$('authForm').onsubmit=async e=>{e.preventDefault();msg('Giriş yapılıyor…');const email=$('authEmail').value.trim(),password=$('authPassword').value;const {data,error}=await sb.auth.signInWithPassword({email,password});if(error){msg(error.message);return}msg('');await showApp(data.session)};
-$('signOut').onclick=async()=>{await sb.auth.signOut();session=null;$('appMain').style.display='none';$('authPanel').style.display='block';$('signOut').style.display='none';msg('Çıkış yapıldı.')};
-sb.auth.onAuthStateChange((event,s)=>{if(event==='SIGNED_OUT'){session=null;$('appMain').style.display='none';$('authPanel').style.display='block';$('signOut').style.display='none'}});
-async function add(form,type){$(form).onsubmit=async e=>{e.preventDefault();if(!session)return;const data=Object.fromEntries(new FormData(e.target));const recordType=type==='missions'?'mission':type==='trucks'?'truck':'player';const {data:row,error}=await sb.from('records').insert({server:current,record_type:recordType,data,owner_id:session.user.id}).select('id,created_at,owner_id').single();if(error){alert('Kayıt eklenemedi: '+error.message);return}bucket()[type].unshift({...data,id:row.id,created:row.created_at,owner_id:row.owner_id});e.target.reset();render()}}
-add('missionForm','missions');add('truckForm','trucks');add('playerForm','players');
-async function remove(type,id){const {error}=await sb.from('records').delete().eq('id',id);if(error){alert('Silinemedi: '+error.message);return}bucket()[type]=bucket()[type].filter(x=>x.id!==id);render()}
-function card(type,item){let title=item.title||item.owner||item.name||'Kayıt';let detail=Object.entries(item).filter(([k,v])=>!['id','created','title','owner','name','owner_id'].includes(k)&&v).map(([k,v])=>'<span>'+esc(k)+': '+esc(v)+'</span>').join(' • ');return '<article class="card record"><div><span class="tag">'+esc(type==='missions'?'GÖREV':type==='trucks'?'KAMYON':'OYUNCU')+'</span><h3>'+esc(title)+'</h3><div class="small">'+detail+'</div><div class="small">'+esc(item.created||'')+'</div></div><div class="actions">'+(isAdmin||item.owner_id===session.user.id?'<button class="secondary" onclick="remove(\''+type+'\',\''+item.id+'\')">Sil</button>':'')+'</div></article>'}
-function list(type,id){let q=($('search')?.value||'').toLocaleLowerCase('tr-TR');let items=bucket()[type].filter(x=>JSON.stringify(x).toLocaleLowerCase('tr-TR').includes(q));$(id).innerHTML=items.length?items.map(x=>card(type,x)).join(''):'<div class="empty">Bu sunucuda henüz kayıt yok.</div>'}
-function render(){let b=bucket();$('missionCount').textContent=b.missions.length;$('truckCount').textContent=b.trucks.length;$('playerCount').textContent=b.players.length;list('missions','missionList');list('trucks','truckList');list('players','playerList');$('serverGrid').innerHTML=servers.map(s=>'<div class="mapcell">'+s+'</div>').join('');let coords=[...b.trucks.map(x=>({kind:'Kamyon',name:x.owner,coords:x.coords})),...b.players.map(x=>({kind:'Oyuncu',name:x.name,coords:x.coords}))].filter(x=>x.coords);$('coordList').innerHTML=coords.length?coords.map(x=>'<div class="card"><b>'+esc(x.kind)+': '+esc(x.name)+'</b><div class="small">'+esc(x.coords)+'</div></div>').join(''):'<div class="empty">Koordinat kaydı bulunmuyor.</div>'}
-$('search').oninput=render;
-$('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify({server:current,data:bucket()},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='last-war-hideout-'+current+'.json';a.click();URL.revokeObjectURL(a.href)};
-$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text()),incoming=d.data||d;for(const [type,recordType] of [['missions','mission'],['trucks','truck'],['players','player']])for(const item of (incoming[type]||[])){const data={...item};delete data.id;delete data.owner_id;delete data.created;const {error}=await sb.from('records').insert({server:current,record_type:recordType,data,owner_id:session.user.id});if(error)throw error}await loadShared();alert('Yedek ortak veritabanına aktarıldı.')}catch(err){alert('İçe aktarma hatası: '+(err.message||'Dosya biçimi geçersiz.'))}e.target.value=''};
-$('clearBtn').onclick=async()=>{if(!confirm(current+' sunucusunda sana ait tüm kayıtlar silinsin mi?'))return;const {error}=await sb.from('records').delete().eq('server',current).eq('owner_id',session.user.id);if(error){alert('Silinemedi: '+error.message);return}await loadShared()};
-$('adminReload').onclick=async()=>{if(!isAdmin)return;await loadShared();await loadMembers();$('adminStatus').textContent='Veriler yenilendi. Yönetici: '+(session.user.email||session.user.id)};
-$('adminDeleteServer').onclick=async()=>{if(!isAdmin)return;if(!confirm(current+' sunucusundaki TÜM kayıtları silmek istediğine emin misin?'))return;const {error}=await sb.from('records').delete().eq('server',current);if(error){alert('Silinemedi: '+error.message);return}await loadShared()};
 boot();
-</script></body></html>
+})();
+</script>
+</body>
+</html>
