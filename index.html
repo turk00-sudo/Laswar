@@ -16,14 +16,14 @@
 <section id="authPanel">
 <div class="card" style="max-width:460px;margin:36px auto">
 <h2>Operasyon ağına giriş</h2>
-<p class="muted">Ortak kayıtları görmek ve eklemek için giriş yap veya hesap oluştur.</p>
+<p class="muted">Bu ağ yalnızca davet edilmiş kullanıcılar içindir. Erişim hesabı yönetici tarafından tanımlanır.</p>
 <form id="authForm">
 <input class="field" id="authEmail" type="email" placeholder="E-posta adresi" autocomplete="email" required>
 <input class="field" id="authPassword" type="password" placeholder="Şifre (en az 6 karakter)" autocomplete="new-password" required>
-<div class="actions"><button type="submit" id="loginBtn">Giriş yap</button><button type="button" class="secondary" id="signupBtn">Hesap oluştur</button></div>
+<div class="actions"><button type="submit" id="loginBtn">Giriş yap</button></div>
 </form>
 <div id="authMessage"></div>
-<p class="small">E-posta doğrulaması açıksa kayıt sonrası gelen kutunu kontrol et.</p>
+<p class="small">Henüz hesabın yoksa sistem yöneticisinden davet istemelisin.</p>
 </div></section>
 <main class="wrap" id="appMain" style="display:none">
 <div class="notice"><b>MANUEL VERİ:</b> Bu sürüm oyun sunucularından canlı veri çekmez. Giriş yapan kullanıcıların kayıtları ortak Supabase veritabanında paylaşılır. Yalnızca izinli kaynaklardan bilgi girin.</div>
@@ -34,7 +34,7 @@
 <section id="trucks" class="section"><div class="card"><h3>Yeni kamyon kaydı</h3><form id="truckForm" class="formgrid"><input class="field" name="owner" placeholder="Sahip / oyuncu" required><input class="field" name="quality" placeholder="Kalite / seviye"><input class="field" name="coords" placeholder="Koordinat (X,Y)"><input class="field" name="loot" placeholder="Ganimet / içerik"><input class="field" name="time" placeholder="Görülme zamanı"><textarea class="field wide" name="notes" placeholder="Notlar / doğrulama bilgisi"></textarea><button class="wide">Kamyonu kaydet</button></form></div><div id="truckList" class="records"></div></section>
 <section id="players" class="section"><div class="card"><h3>Oyuncu kaydı</h3><form id="playerForm" class="formgrid"><input class="field" name="name" placeholder="Oyuncu adı" required><input class="field" name="alliance" placeholder="İttifak"><input class="field" name="coords" placeholder="Koordinat"><input class="field" name="hq" placeholder="HQ seviyesi"><textarea class="field wide" name="notes" placeholder="Notlar"></textarea><button class="wide">Oyuncuyu kaydet</button></form></div><div id="playerList" class="records"></div></section>
 <section id="map" class="section"><div class="card"><h3>Sunucu kapsama alanı</h3><p class="muted">2290–2308 arasındaki sunucular. Aşağıdaki koordinatlar kullanıcıların girdiği notlardan listelenir; oyun haritası değildir.</p><div id="serverGrid" class="mapgrid"></div></div><div id="coordList" class="records"></div></section>
-<section id="data" class="section"><div class="grid"><div class="card"><h3>Arama</h3><input id="search" class="field" placeholder="Kayıtlarda ara..."><p class="small">Arama seçili sunucudaki tüm kayıtlarda yapılır.</p></div><div class="card"><h3>Yedek dışa aktar</h3><p class="small">Seçili sunucunun kayıtlarını JSON olarak indir.</p><button id="exportBtn">JSON indir</button></div><div class="card"><h3>Yedek içe aktar</h3><p class="small">Daha önce dışa aktardığın JSON dosyasını yükle.</p><input id="importFile" class="field" type="file" accept="application/json"></div></div><div class="card" style="margin-top:13px"><h3>Veri notu</h3><p class="muted">Veriler bu cihazın tarayıcı depolamasında tutulur. Tarayıcı verilerini temizlemek kayıtları silebilir. Bu sürümde kullanıcı hesabı, davet kodu, yönetici paneli veya cihazlar arası senkronizasyon bulunmaz.</p><button class="danger" id="clearBtn">Seçili sunucunun tüm kayıtlarını sil</button></div></section>
+<section id="data" class="section"><div class="grid"><div class="card"><h3>Arama</h3><input id="search" class="field" placeholder="Kayıtlarda ara..."><p class="small">Arama seçili sunucudaki tüm kayıtlarda yapılır.</p></div><div class="card"><h3>Yedek dışa aktar</h3><p class="small">Seçili sunucunun kayıtlarını JSON olarak indir.</p><button id="exportBtn">JSON indir</button></div><div class="card"><h3>Yedek içe aktar</h3><p class="small">Daha önce dışa aktardığın JSON dosyasını yükle.</p><input id="importFile" class="field" type="file" accept="application/json"></div></div><div class="card" style="margin-top:13px"><h3>Veri notu</h3><p class="muted">Kayıtlar Supabase ortak veritabanında saklanır ve giriş yapan kullanıcılar tarafından görüntülenir. Yalnızca kendi eklediğin kayıtları silebilirsin. Hesap erişimi yönetici davetiyle verilir.</p><button class="danger" id="clearBtn">Seçili sunucunun tüm kayıtlarını sil</button></div></section>
 </main><footer>LAST WAR HIDEOUT • Community-maintained notes • Use permitted sources only</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -64,7 +64,6 @@ async function boot(){
  if(s) await showApp(s); else {$('authPanel').style.display='block';$('appMain').style.display='none'}
 }
 $('authForm').onsubmit=async e=>{e.preventDefault();msg('Giriş yapılıyor…');const email=$('authEmail').value.trim(),password=$('authPassword').value;const {data,error}=await sb.auth.signInWithPassword({email,password});if(error){msg(error.message);return}msg('');await showApp(data.session)};
-$('signupBtn').onclick=async()=>{const email=$('authEmail').value.trim(),password=$('authPassword').value;if(!email||password.length<6){msg('Geçerli e-posta ve en az 6 karakterli şifre gir.');return}msg('Hesap oluşturuluyor…');const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});if(error){msg(error.message);return}if(data.session){msg('Hesap oluşturuldu.');await showApp(data.session)}else msg('Kayıt isteği alındı. E-posta doğrulaması gerekiyorsa gelen kutunu kontrol et.')};
 $('signOut').onclick=async()=>{await sb.auth.signOut();session=null;$('appMain').style.display='none';$('authPanel').style.display='block';$('signOut').style.display='none';msg('Çıkış yapıldı.')};
 sb.auth.onAuthStateChange((event,s)=>{if(event==='SIGNED_OUT'){session=null;$('appMain').style.display='none';$('authPanel').style.display='block';$('signOut').style.display='none'}});
 async function add(form,type){$(form).onsubmit=async e=>{e.preventDefault();if(!session)return;const data=Object.fromEntries(new FormData(e.target));const recordType=type==='missions'?'mission':type==='trucks'?'truck':'player';const {data:row,error}=await sb.from('records').insert({server:current,record_type:recordType,data,owner_id:session.user.id}).select('id,created_at,owner_id').single();if(error){alert('Kayıt eklenemedi: '+error.message);return}bucket()[type].unshift({...data,id:row.id,created:row.created_at,owner_id:row.owner_id});e.target.reset();render()}}
