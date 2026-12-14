@@ -101,7 +101,7 @@ $('inviteForm').onsubmit=async e=>{
  const button=$('inviteSubmit');button.disabled=true;
  $('inviteStatus').textContent='Davet gönderiliyor…';
  try{
-  const {data,error}=await sb.functions.invoke('invite-member',{body:{email}});
+  const {data,error}=await sb.functions.invoke('smart-endpoint',{body:{email}});
   if(error){
    let detail=error.message||'Bilinmeyen hata.';
    try{const ctx=error.context;if(ctx&&typeof ctx.json==='function'){const body=await ctx.json();if(body?.error)detail=body.error}}catch(_){}
