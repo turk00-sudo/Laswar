@@ -13,7 +13,19 @@
 </style></head>
 <body>
 <header><div class="top"><div><div class="brand">LAST WAR <b>HIDEOUT</b></div><div class="sub">INTELLIGENCE • COORDINATION • COMMUNITY</div></div><div class="toolbar" style="margin:0"><button id="signOut" class="secondary" type="button">Çıkış</button><label class="small" for="server">SERVER</label><select id="server" class="field" style="width:auto"></select></div></div></header>
-<main class="wrap">
+<section id="authPanel">
+<div class="card" style="max-width:460px;margin:36px auto">
+<h2>Operasyon ağına giriş</h2>
+<p class="muted">Ortak kayıtları görmek ve eklemek için giriş yap veya hesap oluştur.</p>
+<form id="authForm">
+<input class="field" id="authEmail" type="email" placeholder="E-posta adresi" autocomplete="email" required>
+<input class="field" id="authPassword" type="password" placeholder="Şifre (en az 6 karakter)" autocomplete="new-password" required>
+<div class="actions"><button type="submit" id="loginBtn">Giriş yap</button><button type="button" class="secondary" id="signupBtn">Hesap oluştur</button></div>
+</form>
+<div id="authMessage"></div>
+<p class="small">E-posta doğrulaması açıksa kayıt sonrası gelen kutunu kontrol et.</p>
+</div></section>
+<main class="wrap" id="appMain" style="display:none">
 <div class="notice"><b>MANUEL VERİ:</b> Bu sürüm oyun sunucularından canlı veri çekmez. Giriş yapan kullanıcıların kayıtları ortak Supabase veritabanında paylaşılır. Yalnızca izinli kaynaklardan bilgi girin.</div>
 <section class="hero"><div class="sub">PRIVATE OPERATIONS NETWORK</div><h1>Bilgiyi topla. <span>Haritayı kontrol et.</span></h1><p class="muted">Görevleri, kamyon kayıtlarını ve oyuncu notlarını tek bir taktik panelde düzenle.</p></section>
 <div class="stats"><div class="card stat"><small>GÖREV KAYDI</small><strong id="missionCount">0</strong></div><div class="card stat"><small>KAMYON KAYDI</small><strong id="truckCount">0</strong></div><div class="card stat"><small>OYUNCU KAYDI</small><strong id="playerCount">0</strong></div></div>
