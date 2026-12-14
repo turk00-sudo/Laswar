@@ -37,6 +37,7 @@
 <section id="data" class="section"><div class="grid"><div class="card"><h3>Arama</h3><input id="search" class="field" placeholder="Kayıtlarda ara..."><p class="small">Arama seçili sunucudaki tüm kayıtlarda yapılır.</p></div><div class="card"><h3>Yedek dışa aktar</h3><p class="small">Seçili sunucunun kayıtlarını JSON olarak indir.</p><button id="exportBtn">JSON indir</button></div><div class="card"><h3>Yedek içe aktar</h3><p class="small">Daha önce dışa aktardığın JSON dosyasını yükle.</p><input id="importFile" class="field" type="file" accept="application/json"></div></div><div class="card" style="margin-top:13px"><h3>Veri notu</h3><p class="muted">Kayıtlar Supabase ortak veritabanında saklanır ve giriş yapan kullanıcılar tarafından görüntülenir. Yalnızca kendi eklediğin kayıtları silebilirsin. Hesap erişimi yönetici davetiyle verilir.</p><button class="danger" id="clearBtn">Seçili sunucunun tüm kayıtlarını sil</button></div></section>
 <section id="admin" class="section">
 <div class="card"><h3>Yönetici paneli</h3><p id="adminStatus" class="muted">Yönetici yetkisi kontrol ediliyor…</p><p class="small">Kullanıcı hesapları Supabase üzerinden davet edilir. Bu panel üyelerin rollerini yönetir; hesap silmez.</p><div class="actions"><button id="adminReload" class="secondary">Verileri yenile</button><button id="adminDeleteServer" class="danger">Seçili sunucudaki tüm kayıtları sil</button></div></div>
+<div class="card" style="margin-top:13px"><h3>Yeni üye davet et</h3><p class="small">Üyenin e-posta adresine giriş daveti gönderilir. Daveti yalnızca eklemek istediğin kişiye gönder.</p><form id="inviteForm" class="formgrid"><input class="field" type="email" id="inviteEmail" placeholder="Yeni üyenin e-posta adresi" autocomplete="email" required><button type="submit" id="inviteSubmit">Davet gönder</button></form><p id="inviteStatus" class="small" aria-live="polite"></p></div>
 <div class="card" style="margin-top:13px"><h3>Üye yönetimi</h3><p class="small">Kayıtlı üyeler ve yetkileri. Kendini yanlışlıkla üyeliğe düşürmemen için kendi rolün değiştirilemez.</p><div id="memberStatus" class="muted small">Üyeler yükleniyor…</div><div id="memberList" class="records"></div></div>
 </section>
 </main><footer>LAST WAR HIDEOUT • Community-maintained notes • Use permitted sources only</footer>
@@ -93,6 +94,29 @@ async function loadMembers(){
   await loadMembers();
  });
 }
+$('inviteForm').onsubmit=async e=>{
+ e.preventDefault();
+ if(!session||!isAdmin){$('inviteStatus').textContent='Bu işlem için yönetici girişi gerekli.';return}
+ const email=$('inviteEmail').value.trim();
+ const button=$('inviteSubmit');button.disabled=true;
+ $('inviteStatus').textContent='Davet gönderiliyor…';
+ try{
+  const {data,error}=await sb.functions.invoke('invite-member',{body:{email}});
+  if(error){
+   let detail=error.message||'Bilinmeyen hata.';
+   try{const ctx=error.context;if(ctx&&typeof ctx.json==='function'){const body=await ctx.json();if(body?.error)detail=body.error}}catch(_){}
+   $('inviteStatus').textContent='Davet gönderilemedi: '+detail;
+   return;
+  }
+  if(data?.error){$('inviteStatus').textContent='Davet gönderilemedi: '+data.error;return}
+  if(!data?.success){$('inviteStatus').textContent='Beklenmeyen sunucu yanıtı alındı.';return}
+  $('inviteStatus').textContent='Davet gönderildi: '+(data.email||email);
+  $('inviteForm').reset();
+  await loadMembers();
+ }catch(err){
+  $('inviteStatus').textContent='Davet gönderilemedi: '+(err?.message||'Bağlantı hatası.');
+ }finally{button.disabled=false}
+};
 async function boot(){
  const {data:{session:s}}=await sb.auth.getSession();
  if(s) await showApp(s); else {$('authPanel').style.display='block';$('appMain').style.display='none'}
